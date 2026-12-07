@@ -18,9 +18,9 @@ permissions:
 
 env:
   MAA_FRAMEWORK_VERSION: "v5.16.1"
-  MFAA_VERSION: "v2.16.4"
+  MFAA_VERSION: "v2.16.6"
   PYTHON_VERSION: "3.12.10"
-  REL_TAG: "v0.1.14"
+  REL_TAG: "v0.1.15"
 
 jobs:
   build-win-x64:
