@@ -296,6 +296,19 @@ class NormalScanTest(YaowangLoopTestCase):
         self.assertEqual(utils_stub.sent[0][0], "妖王出现")
         self.assertIn("妖王", utils_stub.sent[0][1])
 
+    def test_chat_baowan_word_is_blocked(self):
+        """聊天喊话「抢个妖王」不得告警（即使包含「妖王」）。"""
+        reco = yaowang_mod.Yaowang()
+        self.assertIn("抢个妖王", yaowang_mod.DEFAULT_EXCLUDE)
+        self.assertFalse(reco._should_notify(
+            "抢个妖王", yaowang_mod.DEFAULT_EXPECTED, yaowang_mod.DEFAULT_EXCLUDE
+        ))
+        ctx = FakeContext(ocr_items=["世界频道：抢个妖王来人"])
+        ctx.tasker.controller.frames = [frame(0), frame(200)]
+        result = self.analyze(ctx, yaowang_max_scan=1)
+        self.assertIsNone(result.box)
+        self.assertEqual(utils_stub.sent, [])
+
     def test_stopping_task_exits_immediately(self):
         ctx = FakeContext()
         ctx.tasker.stopping = True

@@ -33,7 +33,7 @@
     yaowang_frame_diff:       判定"变化"的像素差阈值（默认 3000）
     yaowang_cooldown_seconds: 两次通知最小间隔秒数（默认 60）
     yaowang_expected:         出现类匹配词（默认含"妖王""远古妖王""妖魔冲到了"）
-    yaowang_exclude:          结束类排除词（默认含"战胜""已被击败""剿灭""被击杀"）
+    yaowang_exclude:          结束/屏蔽类排除词（默认含"战胜""已被击败""剿灭""被击杀"及聊天屏蔽词"抢个妖王"）
     yaowang_max_scan:         单轮最大扫描次数（默认 200；达到后本轮干净收尾，交由管线续跑）
     yaowang_freeze_seconds:   画面连续静止多少秒判定截图链路失效（默认 180）
     yaowang_screencap_fail_limit: 连续截图失败多少次判定链路失效（默认 30）
@@ -164,8 +164,9 @@ DEFAULT_FRAME_INTERVAL = 0.25 # 帧差扫描间隔秒
 DEFAULT_FRAME_DIFF = 3000     # 判定"变化"的像素差阈值
 # 出现类关键词（含容错变体）：妖王/远古妖王/妖魔冲到了
 DEFAULT_EXPECTED = ["妖王", "远古妖王", "妖魔冲到了", "妖玉", "妖互"]
-# 结束类排除词（含"战胜"等明确结束标志；注意不能含"击败"——"去击败妖王啊"是出现号召）
-DEFAULT_EXCLUDE = ["战胜", "已被击败", "已击败", "剿灭", "被击杀", "被击败"]
+# 结束/屏蔽类排除词（含"战胜"等明确结束标志；注意不能含"击败"——"去击败妖王啊"是出现号召）
+# "抢个妖王"是玩家聊天/喊话里的常见说法，OCR 命中"妖王"后用它屏蔽，避免误报妖王公告。
+DEFAULT_EXCLUDE = ["战胜", "已被击败", "已击败", "剿灭", "被击杀", "被击败", "抢个妖王"]
 # 截图链路失效判定与告警控频（口径集中在 utils/link_guard.py）
 DEFAULT_FREEZE_SECONDS = link_guard.DEFAULT_FREEZE_SECONDS
 DEFAULT_SCREENCAP_FAIL_LIMIT = link_guard.DEFAULT_SCREENCAP_FAIL_LIMIT
